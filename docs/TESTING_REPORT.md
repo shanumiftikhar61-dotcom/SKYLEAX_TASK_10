@@ -72,3 +72,15 @@ The suite covers:
 - text, role, status, active, and date filters
 - stable sorting and bounded pagination
 - dashboard statistics and chart data
+
+## Administrator Recovery Verification
+
+- Remote configured email: `shanumiftikhar61@gmail.com`
+- Remote administrator: active, password hash present
+- Password reset endpoint: HTTP 200
+- New password login: HTTP 200
+- `/api/auth/me`: HTTP 200
+- Dashboard with reset credentials: HTTP 200
+- Old password login: HTTP 401
+- Logout: HTTP 200
+- Reset endpoint after temporary secret removal: HTTP 503

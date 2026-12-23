@@ -7,6 +7,7 @@ import {
   login,
   logout,
   readJson,
+  resetAdminPassword,
 } from "./auth";
 import { handleProtectedRequest, isAdmin } from "./records";
 import type { ApiContext, Env } from "./types";
@@ -40,6 +41,9 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
     }
     if (url.pathname === "/api/auth/logout" && request.method === "POST") {
       return logout(ctx);
+    }
+    if (url.pathname === "/api/auth/password-reset" && request.method === "POST") {
+      return resetAdminPassword(ctx, await readJson(request));
     }
     if (url.pathname === "/api/auth/me" && request.method === "GET") {
       const admin = await authenticate(ctx);

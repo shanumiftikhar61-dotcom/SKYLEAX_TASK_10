@@ -304,3 +304,94 @@ export async function logout(ctx: ApiContext): Promise<Response> {
     { "Set-Cookie": sessionCookie("", ctx.url.protocol === "https:", 0) },
   );
 }
+
+export async function resetAdminPassword(
+  ctx: ApiContext,
+  body: Record<string, unknown> | null,
+): Promise<Response> {
+  const configuredToken = ctx.env.ADMIN_PASSWORD_RESET_TOKEN?.trim();
+  if (!configuredToken) {
+    return setupErrorResponse(
+      "Password reset is not configured.",
+      503,
+      "PASSWORD_RESET_SECRET_MISSING",
+    );
+  }
+  if (
+    !body ||
+    typeof body.resetToken !== "string" ||
+    typeof body.email !== "string" ||
+    typeof body.password !== "string"
+  ) {
+    return setupErrorResponse(
+      "A reset token, administrator email, and new password are required.",
+      400,
+      "PASSWORD_RESET_REQUEST_INVALID",
+    );
+  }
+  if (body.password.length < 12 || body.password.length > 128) {
+    return setupErrorResponse(
+      "Use a password between 12 and 128 characters.",
+      400,
+      "PASSWORD_RESET_PASSWORD_INVALID",
+    );
+  }
+
+  const configuredEmail = ctx.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const submittedEmail = body.email.trim().toLowerCase();
+  if (!configuredEmail || submittedEmail !== configuredEmail) {
+    return setupErrorResponse(
+      "The reset email does not match the configured administrator.",
+      403,
+      "PASSWORD_RESET_EMAIL_MISMATCH",
+    );
+  }
+  const supplied = await digest(body.resetToken.trim());
+  const expected = await digest(configuredToken);
+  if (!constantTimeEqual(supplied, expected)) {
+    return setupErrorResponse(
+      "The password reset token is not valid.",
+      403,
+      "PASSWORD_RESET_TOKEN_MISMATCH",
+    );
+  }
+
+  const admin = await ctx.env.DB.prepare(
+    "SELECT id, role, status FROM users WHERE email = ? COLLATE NOCASE",
+  ).bind(configuredEmail).first<{ id: string; role: string; status: string }>();
+  if (!admin || admin.role !== "admin" || admin.status !== "active") {
+    return setupErrorResponse(
+      "The administrator account is unavailable.",
+      404,
+      "PASSWORD_RESET_ADMIN_NOT_FOUND",
+    );
+  }
+
+  const hash = await createPasswordHash(body.password);
+  try {
+    await ctx.env.DB.batch([
+      ctx.env.DB.prepare(
+        "UPDATE users SET password_hash = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?",
+      ).bind(hash, admin.id),
+      ctx.env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(admin.id),
+      ctx.env.DB.prepare("DELETE FROM login_attempts"),
+      ctx.env.DB.prepare(
+        "INSERT INTO activities (id, actor_id, action, target_id, target_name, details) VALUES (?, ?, 'update', ?, ?, ?)",
+      ).bind(
+        crypto.randomUUID(),
+        admin.id,
+        admin.id,
+        configuredEmail,
+        "Administrator password reset",
+      ),
+    ]);
+  } catch (error) {
+    console.error("Administrator password reset failed.", error);
+    return setupErrorResponse(
+      "Could not reset the administrator password.",
+      500,
+      "PASSWORD_RESET_FAILED",
+    );
+  }
+  return json({ message: "Administrator password reset successfully." }, 200);
+}

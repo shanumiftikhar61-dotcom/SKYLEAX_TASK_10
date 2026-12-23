@@ -3,6 +3,7 @@ export interface Env {
   ASSETS: Fetcher;
   ADMIN_EMAIL: string;
   ADMIN_BOOTSTRAP_TOKEN?: string;
+  ADMIN_PASSWORD_RESET_TOKEN?: string;
 }
 
 export interface AdminUser {
@@ -33,11 +34,13 @@ export interface ApiContext {
 declare global {
   interface Env {
     ADMIN_BOOTSTRAP_TOKEN?: string;
+    ADMIN_PASSWORD_RESET_TOKEN?: string;
   }
 
   namespace Cloudflare {
     interface Env {
       ADMIN_BOOTSTRAP_TOKEN?: string;
+      ADMIN_PASSWORD_RESET_TOKEN?: string;
     }
   }
 }

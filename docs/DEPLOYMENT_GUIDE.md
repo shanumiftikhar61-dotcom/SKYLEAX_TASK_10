@@ -71,3 +71,7 @@ The live URL is to be recorded in `docs/FINAL_REPORT.md` after verified deployme
 - Live URL: https://skyleax-task-10-admin.shanumiftikhar61.workers.dev
 - Remote migration: `0001_initial_schema.sql` applied successfully
 - Bootstrap secret: stored in Cloudflare Worker secret storage
+
+## Administrator Password Recovery
+
+Password recovery is performed through `POST /api/auth/password-reset` while a temporary `ADMIN_PASSWORD_RESET_TOKEN` secret is configured. The secret is deleted immediately after the live reset and login verification succeed.

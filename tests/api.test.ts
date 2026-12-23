@@ -1,7 +1,7 @@
 import { env, exports as workerExports } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import migration from "../migrations/0001_initial_schema.sql?raw";
-import { createInitialAdmin } from "../src/worker/auth";
+import { createInitialAdmin, resetAdminPassword } from "../src/worker/auth";
 
 const ADMIN_EMAIL = "shanumiftikhar61@gmail.com";
 const ADMIN_PASSWORD = `${crypto.randomUUID()}-AdminA9`;
@@ -407,5 +407,52 @@ describe("user records, filters, sorting, and pagination", () => {
     ).bind(ADMIN_EMAIL).first<{ password_hash: string }>();
     expect(adminRow?.password_hash).not.toBe(ADMIN_PASSWORD);
     expect(adminRow?.password_hash).toMatch(/^v1\$100000\$/);
+  });
+
+  it("supports a secret-protected administrator password reset and revokes sessions", async () => {
+    const resetContext = {
+      env: {
+        DB: env.DB,
+        ASSETS: env.ASSETS,
+        ADMIN_EMAIL,
+        ADMIN_PASSWORD_RESET_TOKEN: "temporary-reset-secret",
+      },
+      request: new Request(`${BASE_URL}/api/auth/password-reset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      }),
+      url: new URL(`${BASE_URL}/api/auth/password-reset`),
+    };
+    const newPassword = `${crypto.randomUUID()}-ResetA9`;
+    const reset = await resetAdminPassword(resetContext, {
+      email: ADMIN_EMAIL,
+      resetToken: "temporary-reset-secret",
+      password: newPassword,
+    });
+    expect(reset.status).toBe(200);
+
+    const login = await request("/api/auth/login", {
+      method: "POST",
+      body: { email: ADMIN_EMAIL, password: newPassword },
+    });
+    expect(login.status).toBe(200);
+    expect((await request("/api/dashboard", { cookie: sessionCookie })).status).toBe(401);
+
+    const wrongReset = await resetAdminPassword(resetContext, {
+      email: ADMIN_EMAIL,
+      resetToken: "incorrect",
+      password: newPassword,
+    });
+    expect(wrongReset.status).toBe(403);
+
+    const missingResetSecret = await resetAdminPassword({
+      ...resetContext,
+      env: { DB: env.DB, ASSETS: env.ASSETS, ADMIN_EMAIL },
+    }, {
+      email: ADMIN_EMAIL,
+      resetToken: "unused",
+      password: newPassword,
+    });
+    expect(missingResetSecret.status).toBe(503);
   });
 });

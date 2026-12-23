@@ -17,6 +17,7 @@ Frontend, Worker API, authentication, sessions, D1 queries, cookies, configurati
 | Authorization | Protected operations authenticate and enforce admin role server-side | Verified |
 | Bootstrap | One-time setup requires server secret and configured email | Verified |
 | Login abuse | Identifier windows and 15-minute lockout | Verified |
+| Password recovery | Dedicated reset endpoint requires a temporary Cloudflare secret and revokes sessions | Implemented and verified; reset secret removed |
 | Error leakage | Generic API/database errors with no stack details | Verified |
 | Headers | CSP/frame/MIME controls existed; HSTS and permissions policy missing | Added |
 | Secrets | No production secret copied into source | Verified |

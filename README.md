@@ -97,6 +97,7 @@ Set `ADMIN_EMAIL` in `wrangler.jsonc` to the intended administrator email before
 | POST | `/api/auth/login` | Public, throttled |
 | GET | `/api/auth/me` | Active administrator session |
 | POST | `/api/auth/logout` | Session owner |
+| POST | `/api/auth/password-reset` | Temporary reset secret |
 | GET | `/api/dashboard` | Administrator |
 | GET | `/api/users` | Administrator |
 | POST | `/api/users` | Administrator |
@@ -104,6 +105,19 @@ Set `ADMIN_EMAIL` in `wrangler.jsonc` to the intended administrator email before
 | PUT | `/api/users/:id` | Administrator |
 | DELETE | `/api/users/:id` | Administrator |
 | GET | `/api/activities?limit=50` | Administrator |
+
+## Administrator Password Recovery
+
+Password recovery is available only while a temporary `ADMIN_PASSWORD_RESET_TOKEN` Cloudflare secret is configured. The operation:
+
+- requires the configured administrator email;
+- verifies the reset token through constant-time byte comparison;
+- hashes the replacement password with PBKDF2-SHA-256;
+- revokes existing administrator sessions;
+- clears login attempt lockout state;
+- records an audit activity.
+
+The temporary secret must be deleted immediately after use. It is never documented or committed.
 
 JSON mutation requests require same-origin Origin or Referer values.
 
