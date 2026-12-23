@@ -18,6 +18,17 @@
 | Dependency production audit | 0 vulnerabilities |
 | Full dependency audit after remediation | 0 vulnerabilities |
 
+## Local HTTP Verification
+
+- Local Worker root: HTTP 200
+- `/api/health`: HTTP 200 with `{"status":"ok"}`
+- `/api/auth/status`: HTTP 200 with setup-required state and setup-ready state
+- Initial administrator setup: HTTP 201
+- Administrator login: HTTP 200
+- Authenticated `/api/dashboard`: HTTP 200
+- Anonymous `/api/dashboard`: HTTP 401
+- Security headers: HSTS, CSP, frame, and MIME-sniffing headers present
+
 ## Coverage
 
 The suite covers:

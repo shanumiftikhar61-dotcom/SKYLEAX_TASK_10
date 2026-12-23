@@ -109,6 +109,6 @@ JSON mutation requests require same-origin Origin or Referer values.
 
 ## Known Limitations
 
-- Cloudflare authentication and public URL availability depend on the account operator completing Wrangler authentication.
+- Cloudflare authentication and public URL availability depend on the account operator completing Wrangler authentication. No live URL is claimed until HTTP verification succeeds.
 - Bootstrap setup is one-time and intentionally requires a secret only available outside source control.
 - Automated tests run in Miniflare/Cloudflare test runtime and live HTTP verification is additionally required after deployment.

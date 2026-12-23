@@ -20,9 +20,23 @@
 
 Deployment is pending successful Wrangler authentication in the execution environment. The earlier account check returned “Not logged in: auth token expired” and live D1/Worker provisioning could not proceed until authentication is active.
 
+## Local Verification
+
+- Local D1 migration applied successfully.
+- Local root and health endpoints returned HTTP 200.
+- Local setup returned HTTP 201.
+- Local login returned HTTP 200.
+- Authenticated dashboard returned HTTP 200.
+- Anonymous dashboard returned HTTP 401.
+- Security headers were present.
+
+## Live Deployment
+
+No live Cloudflare URL is claimed or recorded because public deployment and live verification could not be completed while Wrangler authentication was unavailable.
+
 ## GitHub
 
-Repository status and URL will be recorded after repository creation and push.
+Repository: https://github.com/shanumiftikhar61-dotcom/SKYLEAX_TASK_10
 
 ## Remaining Operator Actions
 
