@@ -14,6 +14,7 @@
     {
       "binding": "DB",
       "database_name": "skyleax-task-10",
+      "database_id": "19c5f5aa-a217-41be-8db8-eb460ee72d42",
       "migrations_dir": "migrations"
     }
   ],

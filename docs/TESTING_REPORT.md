@@ -18,6 +18,25 @@
 | Dependency production audit | 0 vulnerabilities |
 | Full dependency audit after remediation | 0 vulnerabilities |
 
+## Production Live Verification
+
+- Live HTTPS root: HTTP 200
+- `/api/health`: HTTP 200, `{"status":"ok"}`
+- `/api/auth/status`: HTTP 200, setup complete
+- Administrator login: HTTP 200
+- `/api/auth/me`: HTTP 200
+- Authenticated dashboard: HTTP 200
+- Wrong-password login: HTTP 401
+- Anonymous protected API: HTTP 401
+- User create: HTTP 201
+- User read: HTTP 200
+- User update: HTTP 200
+- User delete: HTTP 200
+- Foreign Origin/Referer mutation: HTTP 403
+- Logout: HTTP 200
+- Dashboard after logout: HTTP 401
+- Remote D1 connectivity: verified
+
 ## Local HTTP Verification
 
 - Local Worker root: HTTP 200

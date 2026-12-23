@@ -406,6 +406,6 @@ describe("user records, filters, sorting, and pagination", () => {
       "SELECT password_hash FROM users WHERE email = ?",
     ).bind(ADMIN_EMAIL).first<{ password_hash: string }>();
     expect(adminRow?.password_hash).not.toBe(ADMIN_PASSWORD);
-    expect(adminRow?.password_hash).toMatch(/^v1\$600000\$/);
+    expect(adminRow?.password_hash).toMatch(/^v1\$100000\$/);
   });
 });

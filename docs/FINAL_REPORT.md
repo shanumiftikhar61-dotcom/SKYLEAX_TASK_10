@@ -32,7 +32,18 @@ Deployment is pending successful Wrangler authentication in the execution enviro
 
 ## Live Deployment
 
-No live Cloudflare URL is claimed or recorded because public deployment and live verification could not be completed while Wrangler authentication was unavailable.
+Live URL: https://skyleax-task-10-admin.shanumiftikhar61.workers.dev
+
+Production resources:
+
+- Worker: `skyleax-task-10-admin`
+- D1: `skyleax-task-10`
+- D1 ID: `19c5f5aa-a217-41be-8db8-eb460ee72d42`
+- Migration: `0001_initial_schema.sql` applied remotely
+- Bootstrap secret: stored in Cloudflare secret storage
+- Deployment version: `14110fe1-6958-4717-b561-849663e07fd2`
+
+Live verification passed for the root page, health API, setup status, login, profile, dashboard, wrong-password handling, CRUD operations, cross-origin rejection, logout, and session revocation. Remote D1 returned one administrator, no test sessions, and no test user records after cleanup.
 
 ## GitHub
 

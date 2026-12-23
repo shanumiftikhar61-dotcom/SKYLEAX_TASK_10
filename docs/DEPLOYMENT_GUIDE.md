@@ -62,3 +62,12 @@ Verify:
 - security headers are present.
 
 The live URL is to be recorded in `docs/FINAL_REPORT.md` after verified deployment.
+
+## Actual Task 10 Deployment
+
+- Worker: `skyleax-task-10-admin`
+- D1 database: `skyleax-task-10`
+- D1 database ID: `19c5f5aa-a217-41be-8db8-eb460ee72d42`
+- Live URL: https://skyleax-task-10-admin.shanumiftikhar61.workers.dev
+- Remote migration: `0001_initial_schema.sql` applied successfully
+- Bootstrap secret: stored in Cloudflare Worker secret storage

@@ -8,7 +8,7 @@ Frontend, Worker API, authentication, sessions, D1 queries, cookies, configurati
 
 | Area | Finding | Status |
 |---|---|---|
-| Password storage | Source used PBKDF2-SHA-256 with 100,000 iterations | Increased to 600,000 iterations |
+| Password storage | PBKDF2 iteration support differs across runtimes | Uses 100,000 iterations supported by Cloudflare Workers |
 | Session storage | Raw session tokens were not stored; hash implementation was retained and reviewed | Verified |
 | Session cookie | HttpOnly and SameSite=Strict were used; Secure applied over HTTPS | Verified |
 | CSRF | Origin validation existed for mutations; missing Referer handling could permit cross-origin mutation tools | Added Referer validation |

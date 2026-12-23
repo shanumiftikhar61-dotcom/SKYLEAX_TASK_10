@@ -63,7 +63,7 @@ The integration suite verifies bootstrap, login, logout, session cookies, login 
 
 ## Security Improvements
 
-- Passwords use salted PBKDF2-SHA-256 with 600,000 iterations.
+- Passwords use salted PBKDF2-SHA-256 with 100,000 iterations supported by the Cloudflare runtime.
 - Session identifiers are stored as SHA-256 hashes, never as raw tokens.
 - Sessions are HttpOnly, Secure on HTTPS, and SameSite=Strict.
 - Mutations reject foreign Origin and Referer values.
@@ -110,5 +110,9 @@ JSON mutation requests require same-origin Origin or Referer values.
 ## Known Limitations
 
 - Cloudflare authentication and public URL availability depend on the account operator completing Wrangler authentication. No live URL is claimed until HTTP verification succeeds.
+
+## Live Application
+
+https://skyleax-task-10-admin.shanumiftikhar61.workers.dev
 - Bootstrap setup is one-time and intentionally requires a secret only available outside source control.
 - Automated tests run in Miniflare/Cloudflare test runtime and live HTTP verification is additionally required after deployment.
